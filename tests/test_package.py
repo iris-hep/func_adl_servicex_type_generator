@@ -752,6 +752,7 @@ def test_class_namespace_with_just_enum_decl(tmp_path, template_path):
     assert (tmp_path / "xAOD" / "jets.py").exists()
 
     class_text = (tmp_path / "xAOD" / "jets.py").read_text()
+    assert "Python interface to the C++ type ``xAOD::Jets``." in class_text
     assert "'metadata_type': 'define_enum'" in class_text
     assert "'namespace': 'xAOD.Jets'," in class_text
 

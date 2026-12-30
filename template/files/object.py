@@ -113,7 +113,7 @@ def _add_method_metadata(s: ObjectStream[T], a: ast.Call) -> Tuple[ObjectStream[
 
 @func_adl_callback(_add_method_metadata)
 class {{ class_name }}{% if inheritance_list|length > 0 %}({% for super_class in inheritance_list %}{{ super_class }}{% endfor %}){% endif %}:
-    "A class"
+    """Python interface to the C++ type ``{{ cpp_class_name }}``."""
 {% for enum in enums_info %}
     class {{ enum.name }}(Enum):
 {%- for value in enum.values %}
